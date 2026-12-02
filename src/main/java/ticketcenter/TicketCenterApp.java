@@ -5,14 +5,13 @@ import java.sql.Connection;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import ticketcenter.util.DbConnection;
+import ticketcenter.view.LoginView;
 
 /**
  * Главен клас на JavaFX приложението „Билетен център“.
@@ -23,7 +22,7 @@ public class TicketCenterApp extends Application {
     private static final Logger logger = LogManager.getLogger(TicketCenterApp.class);
 
     /**
-     * Проверява връзката с базата данни, създава основния прозорец с надпис в средата и го показва.
+     * Проверява връзката с базата данни и показва основния прозорец с екрана за вход.
      *
      * @param stage основният прозорец, подаден от JavaFX
      */
@@ -41,9 +40,8 @@ public class TicketCenterApp extends Application {
             alert.showAndWait();
         }
 
-        Label label = new Label("Билетен център");
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 900, 600);
+        LoginView loginView = new LoginView(stage);
+        Scene scene = loginView.createScene();
         stage.setTitle("Билетен център");
         stage.setScene(scene);
         stage.show();

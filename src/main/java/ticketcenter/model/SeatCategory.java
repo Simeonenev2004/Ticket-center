@@ -119,12 +119,12 @@ public class SeatCategory {
     }
 
     /**
-     * Връща името и цената на вида места, например „VIP - 80.00 лв.“.
+     * Връща името и цената на вида места, например „VIP - 80.00 €“.
      *
      * @return текстът за показване
      */
     @Override
     public String toString() {
-        return String.format("%s - %.2f лв.", name, price);
+        return String.format("%s - %.2f €", name, price);
     }
 }
