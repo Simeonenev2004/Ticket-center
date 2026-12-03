@@ -2,24 +2,32 @@ package ticketcenter.view;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+import ticketcenter.model.Role;
 import ticketcenter.model.User;
 import ticketcenter.service.AuthService;
 import ticketcenter.util.Session;
 
 /**
- * Временен главен екран, който се показва след вход.
+ * Главен екран след вход: поздрав и бутон за изход горе, меню според ролята вляво
+ * и избрания екран в средата.
  */
 public class MainView {
 
     private Stage stage;
     private AuthService authService = new AuthService();
+    private BorderPane root;
 
     /**
      * Създава главния екран.
@@ -31,24 +39,60 @@ public class MainView {
     }
 
     /**
-     * Създава сцената с поздрав към влезлия потребител и бутон за изход.
+     * Създава сцената с горна лента, меню вляво и съдържание в средата.
      *
      * @return готовата сцена
      */
     public Scene createScene() {
         User user = Session.getCurrentUser();
-        Label welcomeLabel = new Label("Добре дошли, " + user.getFullName() + " (" + user.getRole().getDisplayName() + ")");
-        welcomeLabel.setFont(Font.font(20));
 
+        Label welcomeLabel = new Label("Добре дошли, " + user.getFullName() + " (" + user.getRole().getDisplayName() + ")");
+        welcomeLabel.setFont(Font.font(16));
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
         Button logoutButton = new Button("Изход");
         logoutButton.setOnAction(e -> logout());
+        HBox top = new HBox(10);
+        top.setAlignment(Pos.CENTER_LEFT);
+        top.setPadding(new Insets(10, 15, 10, 15));
+        top.getChildren().addAll(welcomeLabel, spacer, logoutButton);
 
-        VBox root = new VBox(15);
-        root.setAlignment(Pos.CENTER);
-        root.setPadding(new Insets(20));
-        root.getChildren().addAll(welcomeLabel, logoutButton);
+        VBox menu = new VBox(8);
+        menu.setPadding(new Insets(10));
+        menu.setPrefWidth(180);
+        if (user.getRole() == Role.ADMIN) {
+            Button distributorsButton = createMenuButton("Разпространители");
+            distributorsButton.setOnAction(e -> showView(new DistributorsView().createView()));
+            menu.getChildren().add(distributorsButton);
+        }
+
+        root = new BorderPane();
+        root.setTop(top);
+        root.setLeft(menu);
+        root.setCenter(new Label("Изберете от менюто"));
 
         return new Scene(root, 900, 600);
+    }
+
+    /**
+     * Създава бутон за менюто, който заема цялата ширина на менюто.
+     *
+     * @param text текстът на бутона
+     * @return готовият бутон
+     */
+    private Button createMenuButton(String text) {
+        Button button = new Button(text);
+        button.setMaxWidth(Double.MAX_VALUE);
+        return button;
+    }
+
+    /**
+     * Показва подадения екран в средата на главния екран.
+     *
+     * @param view екранът, който се показва
+     */
+    private void showView(Parent view) {
+        root.setCenter(view);
     }
 
     /**
