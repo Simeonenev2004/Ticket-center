@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 
 import ticketcenter.dao.UserDao;
 import ticketcenter.model.Distributor;
+import ticketcenter.model.Organizer;
 import ticketcenter.model.Role;
 import ticketcenter.model.User;
 import ticketcenter.util.PasswordUtil;
@@ -83,6 +84,64 @@ public class UserService {
         distributor.setFeePercent(feePercent);
         userDao.update(distributor);
         logger.info("Променен разпространител: " + distributor.getUsername());
+    }
+
+    /**
+     * Връща всички организатори, подредени по име.
+     *
+     * @return списък с организаторите
+     * @throws RuntimeException при грешка с базата данни
+     */
+    public ArrayList<User> getOrganizers() {
+        return userDao.findAllByRole(Role.ORGANIZER);
+    }
+
+    /**
+     * Създава нов организатор след проверка на данните.
+     *
+     * @param username потребителско име
+     * @param password парола (поне 6 символа)
+     * @param fullName име и фамилия
+     * @param phone    телефон
+     * @param email    имейл
+     * @throws IllegalArgumentException ако данните не са попълнени правилно или потребителското име е заето
+     * @throws RuntimeException         при грешка с базата данни
+     */
+    public void createOrganizer(String username, String password, String fullName, String phone, String email) {
+        if (isEmpty(username) || isEmpty(password) || isEmpty(fullName)) {
+            throw new IllegalArgumentException("Попълнете потребителско име, парола и име");
+        }
+        if (password.length() < 6) {
+            throw new IllegalArgumentException("Паролата трябва да е поне 6 символа");
+        }
+        if (userDao.findByUsername(username.trim()) != null) {
+            throw new IllegalArgumentException("Потребителското име е заето");
+        }
+        Organizer organizer = new Organizer(0, username.trim(), PasswordUtil.hash(password), fullName.trim(),
+                phone, email);
+        userDao.insert(organizer);
+        logger.info("Създаден организатор: " + organizer.getUsername());
+    }
+
+    /**
+     * Променя данните на съществуващ организатор.
+     *
+     * @param organizer организаторът, който се променя
+     * @param fullName  ново име и фамилия
+     * @param phone     нов телефон
+     * @param email     нов имейл
+     * @throws IllegalArgumentException ако името е празно
+     * @throws RuntimeException         при грешка с базата данни
+     */
+    public void updateOrganizer(Organizer organizer, String fullName, String phone, String email) {
+        if (isEmpty(fullName)) {
+            throw new IllegalArgumentException("Попълнете име");
+        }
+        organizer.setFullName(fullName.trim());
+        organizer.setPhone(phone);
+        organizer.setEmail(email);
+        userDao.update(organizer);
+        logger.info("Променен организатор: " + organizer.getUsername());
     }
 
     /**

@@ -29,7 +29,8 @@ public class UserDao {
      *
      * @param rs резултатът от заявката, позициониран на ред с потребител
      * @return администратор, организатор или разпространител
-     * @throws SQLException ако колона не може да бъде прочетена
+     * @throws SQLException     ако колона не може да бъде прочетена
+     * @throws RuntimeException ако ролята е непозната
      */
     private User mapUser(ResultSet rs) throws SQLException {
         int id = rs.getInt("id");
@@ -44,9 +45,11 @@ public class UserDao {
             return new Admin(id, username, passwordHash, fullName, phone, email);
         } else if (role.equals("ORGANIZER")) {
             return new Organizer(id, username, passwordHash, fullName, phone, email);
-        } else {
+        } else if (role.equals("DISTRIBUTOR")) {
             double feePercent = rs.getDouble("fee_percent");
             return new Distributor(id, username, passwordHash, fullName, phone, email, feePercent);
+        } else {
+            throw new RuntimeException("Непозната роля: " + role);
         }
     }
 

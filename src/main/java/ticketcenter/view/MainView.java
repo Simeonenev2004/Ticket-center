@@ -61,6 +61,9 @@ public class MainView {
         menu.setPadding(new Insets(10));
         menu.setPrefWidth(180);
         if (user.getRole() == Role.ADMIN) {
+            Button organizersButton = createMenuButton("Организатори");
+            organizersButton.setOnAction(e -> showView(new OrganizersView().createView()));
+            menu.getChildren().add(organizersButton);
             Button distributorsButton = createMenuButton("Разпространители");
             distributorsButton.setOnAction(e -> showView(new DistributorsView().createView()));
             menu.getChildren().add(distributorsButton);
