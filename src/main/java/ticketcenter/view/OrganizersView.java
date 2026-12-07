@@ -49,20 +49,19 @@ public class OrganizersView {
         Label titleLabel = new Label("Организатори");
         titleLabel.setFont(Font.font("System", FontWeight.BOLD, 20));
 
-        table = new TableView<User>();
-        TableColumn<User, String> usernameColumn = new TableColumn<User, String>("Потребител");
-        usernameColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
-        TableColumn<User, String> fullNameColumn = new TableColumn<User, String>("Име");
-        fullNameColumn.setCellValueFactory(new PropertyValueFactory<User, String>("fullName"));
-        TableColumn<User, String> phoneColumn = new TableColumn<User, String>("Телефон");
-        phoneColumn.setCellValueFactory(new PropertyValueFactory<User, String>("phone"));
-        TableColumn<User, String> emailColumn = new TableColumn<User, String>("Имейл");
-        emailColumn.setCellValueFactory(new PropertyValueFactory<User, String>("email"));
+        table = new TableView<>();
+        TableColumn<User, String> usernameColumn = new TableColumn<>("Потребител");
+        usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
+        TableColumn<User, String> fullNameColumn = new TableColumn<>("Име");
+        fullNameColumn.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        TableColumn<User, String> phoneColumn = new TableColumn<>("Телефон");
+        phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        TableColumn<User, String> emailColumn = new TableColumn<>("Имейл");
+        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
         table.getColumns().add(usernameColumn);
         table.getColumns().add(fullNameColumn);
         table.getColumns().add(phoneColumn);
         table.getColumns().add(emailColumn);
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setOnMouseClicked(e -> loadSelected());
 
         usernameField = new TextField();

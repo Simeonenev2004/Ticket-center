@@ -1,6 +1,6 @@
 package ticketcenter.service;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -27,7 +27,7 @@ public class UserService {
      * @return списък с разпространителите
      * @throws RuntimeException при грешка с базата данни
      */
-    public ArrayList<User> getDistributors() {
+    public List<User> getDistributors() {
         return userDao.findAllByRole(Role.DISTRIBUTOR);
     }
 
@@ -75,7 +75,7 @@ public class UserService {
     public void updateDistributor(Distributor distributor, String fullName, String phone, String email,
                                   double feePercent) {
         if (isEmpty(fullName)) {
-            throw new IllegalArgumentException("Попълнете потребителско име, парола и име");
+            throw new IllegalArgumentException("Попълнете име");
         }
         checkFee(feePercent);
         distributor.setFullName(fullName.trim());
@@ -92,7 +92,7 @@ public class UserService {
      * @return списък с организаторите
      * @throws RuntimeException при грешка с базата данни
      */
-    public ArrayList<User> getOrganizers() {
+    public List<User> getOrganizers() {
         return userDao.findAllByRole(Role.ORGANIZER);
     }
 

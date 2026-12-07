@@ -1,10 +1,9 @@
 package ticketcenter.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.function.Executable;
 
 /**
  * Тестове за ролите на потребителите, хонорара на разпространителя и проверката на оценката.
@@ -38,11 +37,11 @@ public class UserRoleTest {
      */
     @Test
     public void ratingAboveFiveThrowsException() {
-        assertThrows(IllegalArgumentException.class, new Executable() {
-            @Override
-            public void execute() {
-                new Rating(0, 1, 4, 2, 6, null);
-            }
-        });
+        try {
+            new Rating(0, 1, 4, 2, 6, null);
+            fail("Трябваше да се хвърли изключение");
+        } catch (IllegalArgumentException e) {
+            assertEquals("Оценката трябва да е от 1 до 5", e.getMessage());
+        }
     }
 }

@@ -10,12 +10,6 @@ import java.security.NoSuchAlgorithmException;
 public class PasswordUtil {
 
     /**
-     * Скрит конструктор, за да не се създават обекти от този клас.
-     */
-    private PasswordUtil() {
-    }
-
-    /**
      * Изчислява SHA-256 хеша на парола.
      *
      * @param password паролата, която се хешира

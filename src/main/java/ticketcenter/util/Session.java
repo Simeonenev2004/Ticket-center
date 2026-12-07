@@ -10,12 +10,6 @@ public class Session {
     private static User currentUser;
 
     /**
-     * Скрит конструктор, за да не се създават обекти от този клас.
-     */
-    private Session() {
-    }
-
-    /**
      * Връща влезлия потребител.
      *
      * @return влезлият потребител или null, ако няма такъв

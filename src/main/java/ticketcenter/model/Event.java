@@ -3,6 +3,7 @@ package ticketcenter.model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Събитие, за което се продават билети.
@@ -17,7 +18,7 @@ public class Event {
     private String location;
     private EventStatus status;
     private int maxTicketsPerBuyer;
-    private ArrayList<SeatCategory> seatCategories;
+    private List<SeatCategory> seatCategories;
 
     /**
      * Създава събитие с всички данни и празен списък с видове места.
@@ -41,7 +42,7 @@ public class Event {
         this.location = location;
         this.status = status;
         this.maxTicketsPerBuyer = maxTicketsPerBuyer;
-        this.seatCategories = new ArrayList<SeatCategory>();
+        this.seatCategories = new ArrayList<>();
     }
 
     /**
@@ -215,7 +216,7 @@ public class Event {
      *
      * @return списъкът с видове места
      */
-    public ArrayList<SeatCategory> getSeatCategories() {
+    public List<SeatCategory> getSeatCategories() {
         return seatCategories;
     }
 

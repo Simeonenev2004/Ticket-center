@@ -1,15 +1,11 @@
 package ticketcenter.view;
 
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -48,14 +44,12 @@ public class MainView {
 
         Label welcomeLabel = new Label("Добре дошли, " + user.getFullName() + " (" + user.getRole().getDisplayName() + ")");
         welcomeLabel.setFont(Font.font(16));
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
         Button logoutButton = new Button("Изход");
         logoutButton.setOnAction(e -> logout());
-        HBox top = new HBox(10);
-        top.setAlignment(Pos.CENTER_LEFT);
+        BorderPane top = new BorderPane();
+        top.setLeft(welcomeLabel);
+        top.setRight(logoutButton);
         top.setPadding(new Insets(10, 15, 10, 15));
-        top.getChildren().addAll(welcomeLabel, spacer, logoutButton);
 
         VBox menu = new VBox(8);
         menu.setPadding(new Insets(10));

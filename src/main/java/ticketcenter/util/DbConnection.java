@@ -23,12 +23,6 @@ public class DbConnection {
     private static String password;
 
     /**
-     * Скрит конструктор, за да не се създават обекти от този клас.
-     */
-    private DbConnection() {
-    }
-
-    /**
      * Връща нова връзка с базата данни.
      * При първото извикване прочита настройките от {@code db.properties}.
      *
@@ -43,7 +37,7 @@ public class DbConnection {
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             logger.error("Неуспешна връзка с базата данни: " + e.getMessage());
-            throw new RuntimeException("Неуспешна връзка с базата данни.", e);
+            throw new RuntimeException("Неуспешна връзка с базата данни.");
         }
     }
 
@@ -66,7 +60,7 @@ public class DbConnection {
             password = properties.getProperty("db.password");
         } catch (IOException e) {
             logger.error("Грешка при четене на db.properties: " + e.getMessage());
-            throw new RuntimeException("Грешка при четене на настройките за базата данни.", e);
+            throw new RuntimeException("Грешка при четене на настройките за базата данни.");
         }
     }
 }
