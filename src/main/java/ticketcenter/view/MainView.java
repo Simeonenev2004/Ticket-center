@@ -61,6 +61,14 @@ public class MainView {
             Button distributorsButton = createMenuButton("Разпространители");
             distributorsButton.setOnAction(e -> showView(new DistributorsView().createView()));
             menu.getChildren().add(distributorsButton);
+        } else if (user.getRole() == Role.ORGANIZER) {
+            Button profileButton = createMenuButton("Моят профил");
+            profileButton.setOnAction(e -> showView(new ProfileView().createView()));
+            menu.getChildren().add(profileButton);
+        } else if (user.getRole() == Role.DISTRIBUTOR) {
+            Button profileButton = createMenuButton("Моят профил");
+            profileButton.setOnAction(e -> showView(new ProfileView().createView()));
+            menu.getChildren().add(profileButton);
         }
 
         root = new BorderPane();

@@ -145,6 +145,54 @@ public class UserService {
     }
 
     /**
+     * Променя името, телефона и имейла на влезлия потребител.
+     * Хонорарът на разпространител не се променя.
+     *
+     * @param user     потребителят, който редактира профила си
+     * @param fullName ново име и фамилия
+     * @param phone    нов телефон
+     * @param email    нов имейл
+     * @throws IllegalArgumentException ако името е празно
+     * @throws RuntimeException         при грешка с базата данни
+     */
+    public void updateOwnProfile(User user, String fullName, String phone, String email) {
+        if (isEmpty(fullName)) {
+            throw new IllegalArgumentException("Попълнете име");
+        }
+        user.setFullName(fullName.trim());
+        user.setPhone(phone);
+        user.setEmail(email);
+        userDao.update(user);
+        logger.info("Обновен профил: " + user.getUsername());
+    }
+
+    /**
+     * Сменя паролата на потребител след проверка на старата парола и на новата.
+     *
+     * @param user            потребителят, който сменя паролата си
+     * @param oldPassword     текущата парола
+     * @param newPassword     новата парола (поне 6 символа)
+     * @param confirmPassword повторение на новата парола
+     * @throws IllegalArgumentException ако старата парола е грешна, новата е къса или не съвпада с потвърждението
+     * @throws RuntimeException         при грешка с базата данни
+     */
+    public void changePassword(User user, String oldPassword, String newPassword, String confirmPassword) {
+        if (!PasswordUtil.hash(oldPassword).equals(user.getPasswordHash())) {
+            throw new IllegalArgumentException("Старата парола е грешна");
+        }
+        if (newPassword.length() < 6) {
+            throw new IllegalArgumentException("Паролата трябва да е поне 6 символа");
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            throw new IllegalArgumentException("Новата парола и потвърждението не съвпадат");
+        }
+        String newHash = PasswordUtil.hash(newPassword);
+        userDao.updatePassword(user.getId(), newHash);
+        user.setPasswordHash(newHash);
+        logger.info("Сменена парола: " + user.getUsername());
+    }
+
+    /**
      * Проверява дали текстът е празен.
      *
      * @param text текстът за проверка

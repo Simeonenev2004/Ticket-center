@@ -207,4 +207,24 @@ public class UserDao {
             throw new RuntimeException("Грешка при обновяване на потребителя.");
         }
     }
+
+    /**
+     * Записва нов хеш на паролата на потребител.
+     *
+     * @param userId       идентификаторът на потребителя
+     * @param passwordHash новият хеш на паролата
+     * @throws RuntimeException при грешка с базата данни
+     */
+    public void updatePassword(int userId, String passwordHash) {
+        String sql = "UPDATE users SET password_hash = ? WHERE id = ?";
+        try (Connection connection = DbConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, passwordHash);
+            statement.setInt(2, userId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            logger.error("Грешка при смяна на паролата: " + e.getMessage());
+            throw new RuntimeException("Грешка при смяна на паролата.");
+        }
+    }
 }
