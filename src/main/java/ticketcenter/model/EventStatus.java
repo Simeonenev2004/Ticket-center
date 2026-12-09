@@ -28,4 +28,14 @@ public enum EventStatus {
     public String getDisplayName() {
         return displayName;
     }
+
+    /**
+     * Връща текста на състоянието на български, за да се показва в таблици и падащи менюта.
+     *
+     * @return текстът за показване
+     */
+    @Override
+    public String toString() {
+        return displayName;
+    }
 }

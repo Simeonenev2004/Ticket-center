@@ -221,6 +221,16 @@ public class Event {
     }
 
     /**
+     * Връща датата и часа на събитието във формат dd.MM.yyyy HH:mm.
+     *
+     * @return форматираните дата и час
+     */
+    public String getFormattedDate() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        return eventDate.format(formatter);
+    }
+
+    /**
      * Връща заглавието и датата на събитието във формат dd.MM.yyyy HH:mm.
      *
      * @return текстът за показване

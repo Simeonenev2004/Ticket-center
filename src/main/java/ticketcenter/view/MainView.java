@@ -62,6 +62,9 @@ public class MainView {
             distributorsButton.setOnAction(e -> showView(new DistributorsView().createView()));
             menu.getChildren().add(distributorsButton);
         } else if (user.getRole() == Role.ORGANIZER) {
+            Button eventsButton = createMenuButton("Моите събития");
+            eventsButton.setOnAction(e -> showView(new EventsView().createView()));
+            menu.getChildren().add(eventsButton);
             Button profileButton = createMenuButton("Моят профил");
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
