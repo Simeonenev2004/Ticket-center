@@ -27,4 +27,14 @@ public enum RequestStatus {
     public String getDisplayName() {
         return displayName;
     }
+
+    /**
+     * Връща текста на състоянието на български, за да се показва в таблици.
+     *
+     * @return текстът за показване
+     */
+    @Override
+    public String toString() {
+        return displayName;
+    }
 }

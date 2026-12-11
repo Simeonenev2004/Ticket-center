@@ -12,6 +12,9 @@ public class DistributionRequest {
     private int distributorId;
     private RequestStatus status;
     private LocalDateTime createdAt;
+    private String eventTitle;
+    private String distributorName;
+    private String organizerName;
 
     /**
      * Създава заявка с всички данни.
@@ -118,5 +121,59 @@ public class DistributionRequest {
      */
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    /**
+     * Връща заглавието на събитието. Попълва се от DAO за показване в таблицата.
+     *
+     * @return заглавието на събитието
+     */
+    public String getEventTitle() {
+        return eventTitle;
+    }
+
+    /**
+     * Задава заглавието на събитието. Попълва се от DAO за показване в таблицата.
+     *
+     * @param eventTitle заглавието на събитието
+     */
+    public void setEventTitle(String eventTitle) {
+        this.eventTitle = eventTitle;
+    }
+
+    /**
+     * Връща името на разпространителя. Попълва се от DAO за показване в таблицата.
+     *
+     * @return името на разпространителя
+     */
+    public String getDistributorName() {
+        return distributorName;
+    }
+
+    /**
+     * Задава името на разпространителя. Попълва се от DAO за показване в таблицата.
+     *
+     * @param distributorName името на разпространителя
+     */
+    public void setDistributorName(String distributorName) {
+        this.distributorName = distributorName;
+    }
+
+    /**
+     * Връща името на организатора. Попълва се от DAO за показване в таблицата.
+     *
+     * @return името на организатора
+     */
+    public String getOrganizerName() {
+        return organizerName;
+    }
+
+    /**
+     * Задава името на организатора. Попълва се от DAO за показване в таблицата.
+     *
+     * @param organizerName името на организатора
+     */
+    public void setOrganizerName(String organizerName) {
+        this.organizerName = organizerName;
     }
 }

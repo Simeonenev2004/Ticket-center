@@ -65,10 +65,16 @@ public class MainView {
             Button eventsButton = createMenuButton("Моите събития");
             eventsButton.setOnAction(e -> showView(new EventsView().createView()));
             menu.getChildren().add(eventsButton);
+            Button eventDistributorsButton = createMenuButton("Разпространители за събитие");
+            eventDistributorsButton.setOnAction(e -> showView(new EventDistributorsView().createView()));
+            menu.getChildren().add(eventDistributorsButton);
             Button profileButton = createMenuButton("Моят профил");
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
         } else if (user.getRole() == Role.DISTRIBUTOR) {
+            Button requestsButton = createMenuButton("Заявки");
+            requestsButton.setOnAction(e -> showView(new RequestsView().createView()));
+            menu.getChildren().add(requestsButton);
             Button profileButton = createMenuButton("Моят профил");
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
