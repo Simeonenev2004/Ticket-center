@@ -65,6 +65,9 @@ public class MainView {
             Button eventsButton = createMenuButton("Моите събития");
             eventsButton.setOnAction(e -> showView(new EventsView().createView()));
             menu.getChildren().add(eventsButton);
+            Button seatsButton = createMenuButton("Места и цени");
+            seatsButton.setOnAction(e -> showView(new SeatsView().createView()));
+            menu.getChildren().add(seatsButton);
             Button eventDistributorsButton = createMenuButton("Разпространители за събитие");
             eventDistributorsButton.setOnAction(e -> showView(new EventDistributorsView().createView()));
             menu.getChildren().add(eventDistributorsButton);

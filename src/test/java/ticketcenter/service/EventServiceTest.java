@@ -69,4 +69,47 @@ public class EventServiceTest {
                 EventStatus.PLANNED, 4);
         assertEquals("24.12.2026 19:30", event.getFormattedDate());
     }
+
+    /**
+     * Проверява, че вид места без избрано събитие не се приема.
+     */
+    @Test
+    public void addSeatCategoryWithoutEventThrows() {
+        try {
+            eventService.addSeatCategory(null, "Ложа", 10, 45.5);
+            fail("Трябваше да се хвърли изключение");
+        } catch (IllegalArgumentException e) {
+            assertEquals("Изберете събитие", e.getMessage());
+        }
+    }
+
+    /**
+     * Проверява, че вид места с 0 места не се приема.
+     */
+    @Test
+    public void addSeatCategoryWithZeroSeatsThrows() {
+        Event event = new Event(2, 2, "Хамлет", "Театър", LocalDateTime.now().plusDays(2), "София",
+                EventStatus.ON_SALE, 6);
+        try {
+            eventService.addSeatCategory(event, "Ложа", 0, 45.5);
+            fail("Трябваше да се хвърли изключение");
+        } catch (IllegalArgumentException e) {
+            assertEquals("Броят места трябва да е поне 1", e.getMessage());
+        }
+    }
+
+    /**
+     * Проверява, че вид места с отрицателна цена не се приема.
+     */
+    @Test
+    public void addSeatCategoryWithNegativePriceThrows() {
+        Event event = new Event(2, 2, "Хамлет", "Театър", LocalDateTime.now().plusDays(2), "София",
+                EventStatus.ON_SALE, 6);
+        try {
+            eventService.addSeatCategory(event, "Ложа", 10, -5);
+            fail("Трябваше да се хвърли изключение");
+        } catch (IllegalArgumentException e) {
+            assertEquals("Цената не може да е отрицателна", e.getMessage());
+        }
+    }
 }
