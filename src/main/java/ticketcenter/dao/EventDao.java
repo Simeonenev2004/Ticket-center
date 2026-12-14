@@ -56,6 +56,42 @@ public class EventDao {
     }
 
     /**
+     * Връща събитията, за които разпространителят може да продава билети: има приета заявка,
+     * събитието е в продажба и датата му е в бъдещето. Подредени са по дата.
+     *
+     * @param distributorId идентификаторът на разпространителя
+     * @return списък със събитията
+     * @throws RuntimeException при грешка с базата данни
+     */
+    public List<Event> findForSale(int distributorId) {
+        String sql = "SELECT e.* FROM events e JOIN distribution_requests r ON r.event_id = e.id "
+                + "WHERE r.distributor_id = ? AND r.status = 'ACCEPTED' AND e.status = 'ON_SALE' "
+                + "AND e.event_date > CURRENT_TIMESTAMP ORDER BY e.event_date";
+        List<Event> events = new ArrayList<>();
+        try (Connection connection = DbConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, distributorId);
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int organizerId = rs.getInt("organizer_id");
+                String title = rs.getString("title");
+                String eventType = rs.getString("event_type");
+                LocalDateTime eventDate = rs.getTimestamp("event_date").toLocalDateTime();
+                String location = rs.getString("location");
+                EventStatus status = EventStatus.valueOf(rs.getString("status"));
+                int maxTicketsPerBuyer = rs.getInt("max_tickets_per_buyer");
+                events.add(new Event(id, organizerId, title, eventType, eventDate, location, status,
+                        maxTicketsPerBuyer));
+            }
+        } catch (SQLException e) {
+            logger.error("Грешка при зареждане на събитията за продажба: " + e.getMessage());
+            throw new RuntimeException("Грешка при зареждане на събитията.");
+        }
+        return events;
+    }
+
+    /**
      * Намира събитие по идентификатор.
      *
      * @param id идентификаторът на събитието

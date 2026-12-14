@@ -119,6 +119,15 @@ public class SeatCategory {
     }
 
     /**
+     * Връща цената с два знака след десетичната точка, за да се показва в таблици.
+     *
+     * @return цената като текст
+     */
+    public String getFormattedPrice() {
+        return String.format("%.2f", price);
+    }
+
+    /**
      * Връща името и цената на вида места, например „VIP - 80.00 €“.
      *
      * @return текстът за показване

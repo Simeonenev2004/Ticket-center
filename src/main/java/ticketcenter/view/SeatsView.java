@@ -63,8 +63,8 @@ public class SeatsView {
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         TableColumn<SeatCategory, Integer> seatCountColumn = new TableColumn<>("Брой места");
         seatCountColumn.setCellValueFactory(new PropertyValueFactory<>("seatCount"));
-        TableColumn<SeatCategory, Double> priceColumn = new TableColumn<>("Цена (€)");
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+        TableColumn<SeatCategory, String> priceColumn = new TableColumn<>("Цена (€)");
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("formattedPrice"));
         table.getColumns().add(nameColumn);
         table.getColumns().add(seatCountColumn);
         table.getColumns().add(priceColumn);

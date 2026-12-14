@@ -75,6 +75,9 @@ public class MainView {
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
         } else if (user.getRole() == Role.DISTRIBUTOR) {
+            Button sellButton = createMenuButton("Продажба на билети");
+            sellButton.setOnAction(e -> showView(new SellTicketView().createView()));
+            menu.getChildren().add(sellButton);
             Button requestsButton = createMenuButton("Заявки");
             requestsButton.setOnAction(e -> showView(new RequestsView().createView()));
             menu.getChildren().add(requestsButton);
