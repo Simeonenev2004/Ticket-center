@@ -144,6 +144,28 @@ public class Notification {
     }
 
     /**
+     * Връща датата и часа на създаване във формат dd.MM.yyyy HH:mm.
+     *
+     * @return датата и часът като текст
+     */
+    public String getFormattedDate() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        return createdAt.format(formatter);
+    }
+
+    /**
+     * Връща „Да“, ако известието е прочетено, и „Не“, ако не е.
+     *
+     * @return текстът за показване в таблицата
+     */
+    public String getReadText() {
+        if (read) {
+            return "Да";
+        }
+        return "Не";
+    }
+
+    /**
      * Връща датата във формат dd.MM.yyyy HH:mm, тире и текста на известието.
      *
      * @return текстът за показване

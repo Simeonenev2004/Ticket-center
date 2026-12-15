@@ -1,18 +1,26 @@
 package ticketcenter.view;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import ticketcenter.model.Role;
 import ticketcenter.model.User;
 import ticketcenter.service.AuthService;
+import ticketcenter.service.NotificationService;
 import ticketcenter.util.Session;
 
 /**
@@ -21,9 +29,14 @@ import ticketcenter.util.Session;
  */
 public class MainView {
 
+    private static final Logger logger = LogManager.getLogger(MainView.class);
+
     private Stage stage;
     private AuthService authService = new AuthService();
+    private NotificationService notificationService = new NotificationService();
     private BorderPane root;
+    private Button notificationsButton;
+    private Timeline timeline;
 
     /**
      * Създава главния екран.
@@ -71,6 +84,9 @@ public class MainView {
             Button eventDistributorsButton = createMenuButton("Разпространители за събитие");
             eventDistributorsButton.setOnAction(e -> showView(new EventDistributorsView().createView()));
             menu.getChildren().add(eventDistributorsButton);
+            notificationsButton = createMenuButton("Известия");
+            notificationsButton.setOnAction(e -> showView(new NotificationsView(this).createView()));
+            menu.getChildren().add(notificationsButton);
             Button profileButton = createMenuButton("Моят профил");
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
@@ -81,6 +97,9 @@ public class MainView {
             Button requestsButton = createMenuButton("Заявки");
             requestsButton.setOnAction(e -> showView(new RequestsView().createView()));
             menu.getChildren().add(requestsButton);
+            notificationsButton = createMenuButton("Известия");
+            notificationsButton.setOnAction(e -> showView(new NotificationsView(this).createView()));
+            menu.getChildren().add(notificationsButton);
             Button profileButton = createMenuButton("Моят профил");
             profileButton.setOnAction(e -> showView(new ProfileView().createView()));
             menu.getChildren().add(profileButton);
@@ -91,7 +110,61 @@ public class MainView {
         root.setLeft(menu);
         root.setCenter(new Label("Изберете от менюто"));
 
+        if (user.getRole() == Role.ORGANIZER || user.getRole() == Role.DISTRIBUTOR) {
+            refreshNotifications();
+            timeline = new Timeline(new KeyFrame(Duration.minutes(5), e -> refreshNotifications()));
+            timeline.setCycleCount(Timeline.INDEFINITE);
+            timeline.play();
+        }
+
         return new Scene(root, 900, 600);
+    }
+
+    /**
+     * Обновява текста на бутона „Известия“ с броя на непрочетените известия.
+     * За администратора няма такъв бутон и не се прави нищо.
+     *
+     * @throws RuntimeException при грешка с базата данни
+     */
+    public void updateNotificationsButton() {
+        if (notificationsButton == null) {
+            return;
+        }
+        notificationsButton.setText("Известия (" + notificationService.countMyUnread() + ")");
+    }
+
+    /**
+     * Показва съобщение с броя на непрочетените известия, ако има такива.
+     */
+    public void showUnreadMessage() {
+        if (notificationsButton == null) {
+            return;
+        }
+        try {
+            int unread = notificationService.countMyUnread();
+            if (unread > 0) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Информация");
+                alert.setHeaderText(null);
+                alert.setContentText("Имате " + unread + " непрочетени известия");
+                alert.showAndWait();
+            }
+        } catch (RuntimeException ex) {
+            logger.error("Грешка при проверка на известията: " + ex.getMessage());
+        }
+    }
+
+    /**
+     * Създава автоматичните известия за влезлия потребител и обновява бутона „Известия“.
+     * При грешка само записва в лога, за да не изскача прозорец на всеки 5 минути.
+     */
+    private void refreshNotifications() {
+        try {
+            notificationService.generateForCurrentUser();
+            updateNotificationsButton();
+        } catch (RuntimeException ex) {
+            logger.error("Грешка при проверка на известията: " + ex.getMessage());
+        }
     }
 
     /**
@@ -119,6 +192,9 @@ public class MainView {
      * Излиза от системата и връща екрана за вход.
      */
     private void logout() {
+        if (timeline != null) {
+            timeline.stop();
+        }
         authService.logout();
         LoginView loginView = new LoginView(stage);
         stage.setScene(loginView.createScene());

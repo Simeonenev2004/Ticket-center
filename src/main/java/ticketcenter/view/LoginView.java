@@ -78,6 +78,7 @@ public class LoginView {
             authService.login(usernameField.getText(), passwordField.getText());
             MainView mainView = new MainView(stage);
             stage.setScene(mainView.createScene());
+            mainView.showUnreadMessage();
         } catch (IllegalArgumentException ex) {
             errorLabel.setText(ex.getMessage());
         } catch (RuntimeException ex) {

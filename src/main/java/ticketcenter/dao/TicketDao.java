@@ -116,4 +116,25 @@ public class TicketDao {
             throw new RuntimeException("Грешка при броене на билетите на купувача.");
         }
     }
+
+    /**
+     * Връща броя на продадените билети за дадено събитие.
+     *
+     * @param eventId идентификаторът на събитието
+     * @return броят на продадените билети
+     * @throws RuntimeException при грешка с базата данни
+     */
+    public int countByEvent(int eventId) {
+        String sql = "SELECT COUNT(*) FROM tickets WHERE event_id = ?";
+        try (Connection connection = DbConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, eventId);
+            ResultSet rs = statement.executeQuery();
+            rs.next();
+            return rs.getInt(1);
+        } catch (SQLException e) {
+            logger.error("Грешка при броене на продадените билети за събитие: " + e.getMessage());
+            throw new RuntimeException("Грешка при броене на продадените билети.");
+        }
+    }
 }
