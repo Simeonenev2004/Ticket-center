@@ -15,6 +15,7 @@ import javafx.scene.text.FontWeight;
 import ticketcenter.model.Distributor;
 import ticketcenter.model.Role;
 import ticketcenter.model.User;
+import ticketcenter.service.RatingService;
 import ticketcenter.service.UserService;
 import ticketcenter.util.Session;
 
@@ -25,6 +26,7 @@ import ticketcenter.util.Session;
 public class ProfileView {
 
     private UserService userService = new UserService();
+    private RatingService ratingService = new RatingService();
     private TextField fullNameField;
     private TextField phoneField;
     private TextField emailField;
@@ -56,6 +58,18 @@ public class ProfileView {
         if (user.getRole() == Role.DISTRIBUTOR) {
             Distributor distributor = (Distributor) user;
             info.getChildren().add(new Label("Хонорар: " + distributor.getFeePercent() + " %"));
+            try {
+                int count = ratingService.countRatings(user.getId());
+                if (count > 0) {
+                    double average = ratingService.getAverageRating(user.getId());
+                    info.getChildren().add(new Label("Рейтинг: " + String.format("%.1f", average) + " от 5 ("
+                            + count + " оценки)"));
+                } else {
+                    info.getChildren().add(new Label("Рейтинг: все още няма оценки"));
+                }
+            } catch (RuntimeException ex) {
+                showError(ex.getMessage());
+            }
         }
 
         Label dataLabel = new Label("Данни");

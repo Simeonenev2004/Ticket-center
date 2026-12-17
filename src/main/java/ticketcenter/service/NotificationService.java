@@ -167,12 +167,20 @@ public class NotificationService {
      * @throws RuntimeException при грешка с базата данни
      */
     private void createUpcomingNotification(User user, Event event, int sold, int total, LocalDate today) {
-        String messageStart = "„" + event.getTitle() + "“ е след";
+        String messageStart = "„" + event.getTitle() + "“ е ";
         if (notificationDao.existsToday(user.getId(), NotificationType.UPCOMING_UNSOLD, messageStart)) {
             return;
         }
         long days = ChronoUnit.DAYS.between(today, event.getEventDate().toLocalDate());
-        String message = messageStart + " " + days + " дни (" + event.getFormattedDate() + ") и има "
+        String when;
+        if (days == 0) {
+            when = "днес";
+        } else if (days == 1) {
+            when = "утре";
+        } else {
+            when = "след " + days + " дни";
+        }
+        String message = messageStart + when + " (" + event.getFormattedDate() + ") и има "
                 + (total - sold) + " непродадени места";
         notificationDao.insert(new Notification(0, user.getId(), message, NotificationType.UPCOMING_UNSOLD, false,
                 LocalDateTime.now()));

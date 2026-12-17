@@ -11,6 +11,8 @@ public class Rating {
     private int organizerId;
     private int score;
     private String comment;
+    private String eventTitle;
+    private String distributorName;
 
     /**
      * Създава оценка с всички данни.
@@ -142,5 +144,41 @@ public class Rating {
      */
     public void setComment(String comment) {
         this.comment = comment;
+    }
+
+    /**
+     * Връща заглавието на събитието. Попълва се от DAO за показване в таблицата.
+     *
+     * @return заглавието на събитието
+     */
+    public String getEventTitle() {
+        return eventTitle;
+    }
+
+    /**
+     * Задава заглавието на събитието. Попълва се от DAO за показване в таблицата.
+     *
+     * @param eventTitle заглавието на събитието
+     */
+    public void setEventTitle(String eventTitle) {
+        this.eventTitle = eventTitle;
+    }
+
+    /**
+     * Връща името на разпространителя. Попълва се от DAO за показване в таблицата.
+     *
+     * @return името на разпространителя
+     */
+    public String getDistributorName() {
+        return distributorName;
+    }
+
+    /**
+     * Задава името на разпространителя. Попълва се от DAO за показване в таблицата.
+     *
+     * @param distributorName името на разпространителя
+     */
+    public void setDistributorName(String distributorName) {
+        this.distributorName = distributorName;
     }
 }

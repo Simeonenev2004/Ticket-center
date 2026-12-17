@@ -54,6 +54,5 @@ INSERT INTO ratings (event_id, distributor_id, organizer_id, score, comment) VAL
 (1, 5, 2, 3, 'Продажбите можеха да бъдат по-активни.');
 
 INSERT INTO notifications (user_id, message, type, is_read) VALUES
-(2, 'Нова заявка от разпространител Николай Тодоров за събитие „Хамлет“.', 'NEW_REQUEST', FALSE),
-(3, 'Отчет за продажби: за събитие „Левски — ЦСКА“ са продадени 4 билета.', 'SALES_REPORT', TRUE),
-(2, 'Събитието „Хамлет“ е след 2 дни, а има много непродадени места.', 'UPCOMING_UNSOLD', FALSE);
+(6, 'Нова заявка за „Хамлет“ от Иван Петров', 'NEW_REQUEST', FALSE),
+(3, '„Левски — ЦСКА“: продадени 4 от 820 билета', 'SALES_REPORT', TRUE);

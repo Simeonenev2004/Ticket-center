@@ -176,4 +176,14 @@ public class DistributionRequest {
     public void setOrganizerName(String organizerName) {
         this.organizerName = organizerName;
     }
+
+    /**
+     * Връща името на разпространителя, за да се показва в падащи менюта.
+     *
+     * @return името на разпространителя
+     */
+    @Override
+    public String toString() {
+        return distributorName;
+    }
 }

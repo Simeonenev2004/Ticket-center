@@ -84,6 +84,9 @@ public class MainView {
             Button eventDistributorsButton = createMenuButton("Разпространители за събитие");
             eventDistributorsButton.setOnAction(e -> showView(new EventDistributorsView().createView()));
             menu.getChildren().add(eventDistributorsButton);
+            Button ratingsButton = createMenuButton("Оценки");
+            ratingsButton.setOnAction(e -> showView(new RatingsView().createView()));
+            menu.getChildren().add(ratingsButton);
             notificationsButton = createMenuButton("Известия");
             notificationsButton.setOnAction(e -> showView(new NotificationsView(this).createView()));
             menu.getChildren().add(notificationsButton);
@@ -146,7 +149,11 @@ public class MainView {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Информация");
                 alert.setHeaderText(null);
-                alert.setContentText("Имате " + unread + " непрочетени известия");
+                if (unread == 1) {
+                    alert.setContentText("Имате 1 непрочетено известие");
+                } else {
+                    alert.setContentText("Имате " + unread + " непрочетени известия");
+                }
                 alert.showAndWait();
             }
         } catch (RuntimeException ex) {
